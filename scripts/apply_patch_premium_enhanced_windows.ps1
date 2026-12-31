@@ -11,6 +11,7 @@ Write-Host "==================================================================" 
 Write-Host ""
 
 $ExpectedOrigT1Sha = "f024e086293812f0dfa0b46626a9235ef0d54397d1b4a42d2f56036833da358a"
+$ExpectedOrigT2Sha = "f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047"
 $ExpectedOutT1Sha  = "13cd2bda7adc47ad2230c2cc777501f4a589897595480690d23e0281ff7dc33c"
 $RedumpT1Size      = 555869328L
 $RedumpT2Size      = 1818096L
@@ -47,25 +48,40 @@ try {
 
     $DefaultT1 = Join-Path $WorkDir "Shining Force III Premium Disc (Japan) (Track 1).bin"
     $DefaultT2 = Join-Path $WorkDir "Shining Force III Premium Disc (Japan) (Track 2).bin"
+    $AllBins   = Get-ChildItem -LiteralPath $WorkDir -Filter "*.bin" -File
     $OrigT1 = if (Test-Path -LiteralPath $DefaultT1) { $DefaultT1 } else {
-        (Get-ChildItem -LiteralPath $WorkDir -Filter "*.bin" -File | Where-Object { $_.Length -eq $RedumpT1Size } | Select-Object -First 1).FullName
+        $cand = $AllBins | Where-Object { $_.Length -eq $RedumpT1Size } | Select-Object -First 1
+        if ($cand) { $cand.FullName } else { $null }
     }
     $OrigT2 = if (Test-Path -LiteralPath $DefaultT2) { $DefaultT2 } else {
-        (Get-ChildItem -LiteralPath $WorkDir -Filter "*.bin" -File | Where-Object { $_.Length -eq $RedumpT2Size } | Select-Object -First 1).FullName
+        $cand = $AllBins | Where-Object { $_.Length -eq $RedumpT2Size } | Select-Object -First 1
+        if ($cand) { $cand.FullName } else { $null }
     }
 
     if (-not $OrigT1) {
         Write-Host "[错误] 未在当前文件夹检测到 Redump 标准日文原盘 Track 1（需精确为 555,869,328 字节）。" -ForegroundColor Red
+        Write-Host "请将 Redump 日文原盘 Track 1 与 Track 2 两个 .bin 文件一起放入本文件夹后重试。" -ForegroundColor Yellow
+        exit 1
+    }
+    if (-not $OrigT2) {
+        Write-Host "[错误] 未在当前文件夹检测到 Redump 标准日文原盘 Track 2（需精确为 1,818,096 字节）。" -ForegroundColor Red
+        Write-Host "特典盘为双轨镜像（Track 1 数据轨 + Track 2 音轨），缺少 Track 2 将导致生成的 .cue 无法在模拟器中加载。" -ForegroundColor Yellow
+        Write-Host "请将原盘 Track 2（Shining Force III Premium Disc (Japan) (Track 2).bin）一起放入本文件夹后重试。" -ForegroundColor Cyan
         exit 1
     }
 
-    Write-Host "[1/4] 正在校验 Redump 日文原盘 Track 1 的 SHA-256..." -ForegroundColor Cyan
-    $origSha = (Get-FileHash -LiteralPath $OrigT1 -Algorithm SHA256).Hash.ToLowerInvariant()
-    if ($origSha -ne $ExpectedOrigT1Sha) {
-        Write-Host "[错误] Track 1 SHA-256 不匹配！实际：$origSha，期望：$ExpectedOrigT1Sha" -ForegroundColor Red
+    Write-Host "[1/4] 正在校验 Redump 日文原盘 Track 1 与 Track 2 的 SHA-256..." -ForegroundColor Cyan
+    $origT1Sha = (Get-FileHash -LiteralPath $OrigT1 -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($origT1Sha -ne $ExpectedOrigT1Sha) {
+        Write-Host "[错误] 原盘 Track 1 SHA-256 不匹配！实际：${origT1Sha}，期望：${ExpectedOrigT1Sha}" -ForegroundColor Red
         exit 1
     }
-    Write-Host "      原盘校验通过！" -ForegroundColor Green
+    $origT2Sha = (Get-FileHash -LiteralPath $OrigT2 -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($origT2Sha -ne $ExpectedOrigT2Sha) {
+        Write-Host "[错误] 原盘 Track 2 SHA-256 不匹配！实际：${origT2Sha}，期望：${ExpectedOrigT2Sha}" -ForegroundColor Red
+        exit 1
+    }
+    Write-Host "      原盘双轨校验全部通过！" -ForegroundColor Green
 
     if (-not (Test-Path -LiteralPath $OutDir)) { New-Item -ItemType Directory -Path $OutDir | Out-Null }
     if (Test-Path -LiteralPath $TmpT1) { Remove-Item -LiteralPath $TmpT1 -Force }
@@ -88,8 +104,21 @@ try {
     }
     Move-Item -LiteralPath $TmpT1 -Destination $OutT1 -Force
 
-    Write-Host "[3/4] 正在复制 Track 2 并生成纯英文 ASCII .cue..." -ForegroundColor Cyan
-    if ($OrigT2) { Copy-Item -LiteralPath $OrigT2 -Destination $OutT2 -Force }
+    Write-Host "[3/4] 正在复制 Track 2 并校验成品双轨 SHA-256..." -ForegroundColor Cyan
+    Copy-Item -LiteralPath $OrigT2 -Destination $OutT2 -Force
+
+    $outT1Sha = (Get-FileHash -LiteralPath $OutT1 -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($outT1Sha -ne $ExpectedOutT1Sha) {
+        Write-Host "[校验失败] 成品 Track 1 SHA-256 不匹配！实际：${outT1Sha}，期望：${ExpectedOutT1Sha}" -ForegroundColor Red
+        exit 1
+    }
+    $outT2Sha = (Get-FileHash -LiteralPath $OutT2 -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($outT2Sha -ne $ExpectedOrigT2Sha) {
+        Write-Host "[校验失败] 成品 Track 2 SHA-256 不匹配！实际：${outT2Sha}，期望：${ExpectedOrigT2Sha}" -ForegroundColor Red
+        exit 1
+    }
+
+    Write-Host "[4/4] 正在生成纯英文 ASCII .cue..." -ForegroundColor Cyan
     $cueContent = @(
         'FILE "Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 1).bin" BINARY'
         '  TRACK 01 MODE1/2352'
@@ -100,13 +129,6 @@ try {
         '    INDEX 01 00:02:00'
     ) -join "`r`n"
     [System.IO.File]::WriteAllText($OutCue, $cueContent + "`r`n", [System.Text.Encoding]::ASCII)
-
-    Write-Host "[4/4] 正在校验成品 Track 1 SHA-256..." -ForegroundColor Cyan
-    $outSha = (Get-FileHash -LiteralPath $OutT1 -Algorithm SHA256).Hash.ToLowerInvariant()
-    if ($outSha -ne $ExpectedOutT1Sha) {
-        Write-Host "[校验失败] 实际：$outSha，期望：$ExpectedOutT1Sha" -ForegroundColor Red
-        exit 1
-    }
 
     Write-Host ""
     Write-Host "==================================================================" -ForegroundColor Green
