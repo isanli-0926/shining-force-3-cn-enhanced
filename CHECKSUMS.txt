@@ -1,13 +1,24 @@
 # 《光明力量 III：中文加强版 v1.0.3》完整校验清单 (SHA-256)
 
 ## 1. 所需原盘基线
+### 1A. 三部曲方案一：Redump 日版原盘 Track 1
+f07b0d440e9bb05ff466ca1c9dad8cfd94b3009c1d2c999e06b9481cf3af1590  Shining Force III - Scenario 1 - Outo no Kyoshin (Japan) (Rev A) (Track 1).bin
+2b385904b6f177885d2c0264555a79f5cb1333c731666de5ac1687b6338921e7  Shining Force III - Scenario 2 - Nerawareta Miko (Japan) (Rev A) (Track 1).bin
+ee31a9be6552a075266d95c92c881a5db3cb4958ceaa3cea793f43c9cd8b4a1f  Shining Force III - Scenario 3 - Hyouheki no Jashinguu (Japan) (Track 1).bin
+
+### 1B. 三部曲方案二：意志之路 2009 汉化版
 8cccc95eae91c781497664119021577c3b73edd066a09f3979b8833e706ff163  Shining Force III Scenario 1 - Outo No Kyoshin (J) [T+SChi_20090907].bin
 b85db391ec3b987db0414ea88fcbdd1232cb013fa06ca823d2c29a207f456341  Shining Force III Scenario 2 - Nerawareta Miko (J) [T+SChi_20090914].bin
 c5a58256a4943e6bfe8ee44122486dcc33af0dae0dd039ef149d7f6fe70f76d5  Shining Force III Scenario 3 - Hyouheki No Jashingu (J) [T+SChi_20090914].bin
+
+### 1C. 特典盘：Redump 日版双轨原盘
 f024e086293812f0dfa0b46626a9235ef0d54397d1b4a42d2f56036833da358a  Shining Force III Premium Disc (Japan) (Track 1).bin
 f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047  Shining Force III Premium Disc (Japan) (Track 2).bin
 
 ## 2. xdelta3 差分补丁 (v1.0.3)
+476bb60816a8250268362838f454db32b3f874f76c77f3037e3e5eb8c8def9d2  sf3_s1_from_jp_redump_v1.0.3.xdelta
+1f7622d2abac8bbf65e198518e0083f07a8109c319fef1275f50815aff9dd9e0  sf3_s2_from_jp_redump_v1.0.3.xdelta
+93214338a90845fa22e4f15a92095e2bd85c0674db0c5a8751d56f7c7d50c32e  sf3_s3_from_jp_redump_v1.0.3.xdelta
 589ad1e45048ebdbd28a3138cb905a8ce93fca26fe2f33b55443d70813bbc310  sf3_s1_cn_enhanced_v1.0.3.xdelta
 98b4acaf2d68a44d358ed91f96103dae33befa4ddc9194708c7e01cfeeee5f5a  sf3_s2_cn_enhanced_v1.0.3.xdelta
 6fad83afc63ea442f89275b687c3bf0bfe78fac8b6e0b09f6b5ae4f3864bc74c  sf3_s3_cn_enhanced_v1.0.3.xdelta

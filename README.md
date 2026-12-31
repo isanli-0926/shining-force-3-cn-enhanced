@@ -56,18 +56,29 @@
 
 ## 📦 下载补丁
 
-请前往右侧 **[Releases 页面](../../releases/latest)** 下载：
-- **三部曲完整一键包（推荐）**：`SF3_Trilogy_CN_Enhanced_v1.0.3_Patch.zip`（含 S1/S2/S3 三个 `.xdelta`、内置官方开源 `xdelta3.exe` v3.1.0、Windows / macOS / Linux 一键打补丁脚本与纯英文 `.cue`）。
-- **特典盘中文加强版一键包（推荐）**：`SF3_Premium_Disc_CN_Enhanced_v1.0.3_Patch.zip`（含特典盘加强版 `.xdelta`、内置 `xdelta3.exe` v3.1.0、一键脚本与纯英文 `.cue`）。
-- **单独 `.xdelta` 补丁**：Releases 同时提供 4 个独立 `.xdelta` 文件，方便使用 [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) 图形界面手动应用。
+请前往右侧 **[Releases 页面](../../releases/latest)** 按你手头的原盘选择下载（**两套三部曲补丁生成的成品 ROM 100% 比特级一致**）：
+- **三部曲一键包 · Redump 日版原盘适用（推荐海外/新玩家）**：`SF3_Trilogy_From_JP_Redump_CN_Enhanced_v1.0.3_Patch.zip`（约 25 MB，直接基于 **Redump 日版原盘 Track 1** 打补丁，内置官方 `xdelta3.exe` v3.1.0、Windows/macOS/Linux 一键脚本与 `.cue`，无需意志之路旧镜像）。
+- **三部曲一键包 · 意志之路 2009 汉化版适用（轻量推荐）**：`SF3_Trilogy_CN_Enhanced_v1.0.3_Patch.zip`（约 8 MB，基于意志之路 2009 汉化版 `.bin`，内置 `xdelta3.exe` v3.1.0、一键脚本与 `.cue`）。
+- **特典盘中文加强版一键包（Redump 日版双轨原盘适用）**：`SF3_Premium_Disc_CN_Enhanced_v1.0.3_Patch.zip`（含特典盘加强版 `.xdelta`、内置 `xdelta3.exe` v3.1.0、双轨强校验一键脚本与 `.cue`）。
+- **独立 `.xdelta` 补丁**：Releases 同时提供全部 7 个独立 `.xdelta` 文件，方便使用 [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) 图形界面手动应用。
 
 ---
 
 ## 🔍 所需原盘基线校验信息
 
-### 1. 三部曲（剧本 1 / 2 / 3）——基于「意志之路 2009 汉化版」标准 `MODE1/2352` `.bin`
+### 1A. 三部曲方案一（直打）：基于 **Redump 日版原盘** `Track 1`（`MODE1/2352` `.bin`）
 
-> 提示：如果手头是意志之路 `.chd` 压缩镜像，先用 MAME 自带的 `chdman extractcd -i xxx.chd -o xxx.cue` 解出 `.bin`，核对字节数与 SHA-256 一致即可。
+> 提示：使用 `SF3_Trilogy_From_JP_Redump_CN_Enhanced_v1.0.3_Patch.zip`（或 `*_from_jp_redump_v1.0.3.xdelta`）时，**只需放入对应日版原盘的 `Track 1.bin`** 即可直接一步生成完整单 `.bin` + 标准双轨 `.cue`（成品与方案二 100% 一致）。注意剧本 1 与剧本 2 为 **Rev A** 修正版。
+
+| 盘片 | Redump 日版原盘 Track 1 常见文件名 | 精确字节数 | 原盘 Track 1 SHA-256 | 原盘 Track 1 MD5 |
+| :--- | :--- | ---: | :--- | :--- |
+| **剧本 1 (Rev A)** | `Shining Force III - Scenario 1 - Outo no Kyoshin (Japan) (Rev A) (Track 1).bin` | `247,717,344` | `f07b0d440e9bb05ff466ca1c9dad8cfd94b3009c1d2c999e06b9481cf3af1590` | `e69383cb9871efbb13b3a6cf988acf55` |
+| **剧本 2 (Rev A)** | `Shining Force III - Scenario 2 - Nerawareta Miko (Japan) (Rev A) (Track 1).bin` | `307,093,584` | `2b385904b6f177885d2c0264555a79f5cb1333c731666de5ac1687b6338921e7` | `ecc6a3010c15c05743f707bf028a20d6` |
+| **剧本 3** | `Shining Force III - Scenario 3 - Hyouheki no Jashinguu (Japan) (Track 1).bin` | `508,594,128` | `ee31a9be6552a075266d95c92c881a5db3cb4958ceaa3cea793f43c9cd8b4a1f` | `455c90108d57b4570cca42adb221bfbd` |
+
+### 1B. 三部曲方案二（轻量）：基于「意志之路 2009 汉化版」标准 `MODE1/2352` `.bin`
+
+> 提示：使用 `SF3_Trilogy_CN_Enhanced_v1.0.3_Patch.zip` 时适用。如果手头是意志之路 `.chd` 压缩镜像，先用 MAME 自带的 `chdman extractcd -i xxx.chd -o xxx.cue` 解出 `.bin`，核对字节数与 SHA-256 一致即可。
 
 | 盘片 | 常见原文件名 | 精确字节数 | 原盘 SHA-256 | 原盘 MD5 |
 | :--- | :--- | ---: | :--- | :--- |
@@ -103,9 +114,9 @@
 2. 解压补丁包后在终端运行：
 
 ```bash
-# 三部曲（自动识别目录中的 S1 / S2 / S3 意志之路原盘）
+# 三部曲（自动识别目录中的 Redump 日版原盘 Track 1 或意志之路 2009 原盘）
 chmod +x apply_patch_trilogy_macos_linux.sh
-./apply_patch_trilogy_macos_linux.sh "/你的/意志之路原盘目录"
+./apply_patch_trilogy_macos_linux.sh "/你的/原盘目录"
 
 # 特典盘中文加强版（自动识别 Redump 日版 Track 1 & Track 2）
 chmod +x apply_patch_premium_enhanced_macos_linux.sh
@@ -122,10 +133,13 @@ chmod +x apply_patch_premium_enhanced_macos_linux.sh
 
 | 文件 | 大小 | SHA-256 |
 | :--- | ---: | :--- |
-| `sf3_s1_cn_enhanced_v1.0.3.xdelta` | `1,646,884 B` | `589ad1e45048ebdbd28a3138cb905a8ce93fca26fe2f33b55443d70813bbc310` |
-| `sf3_s2_cn_enhanced_v1.0.3.xdelta` | `2,450,131 B` | `98b4acaf2d68a44d358ed91f96103dae33befa4ddc9194708c7e01cfeeee5f5a` |
-| `sf3_s3_cn_enhanced_v1.0.3.xdelta` | `3,715,631 B` | `6fad83afc63ea442f89275b687c3bf0bfe78fac8b6e0b09f6b5ae4f3864bc74c` |
-| `sf3_premium_disc_cn_enhanced_v1.0.3_track1.xdelta` | `3,044,201 B` | `0776aa8addd94ef063f5b731c3c36bb7ed1a9da5ebac663ca993413bca8acfec` |
+| `sf3_s1_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版 Rev A） | `11,110,446 B` | `476bb60816a8250268362838f454db32b3f874f76c77f3037e3e5eb8c8def9d2` |
+| `sf3_s2_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版 Rev A） | `9,840,033 B` | `1f7622d2abac8bbf65e198518e0083f07a8109c319fef1275f50815aff9dd9e0` |
+| `sf3_s3_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版） | `5,122,059 B` | `93214338a90845fa22e4f15a92095e2bd85c0674db0c5a8751d56f7c7d50c32e` |
+| `sf3_s1_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `1,646,884 B` | `589ad1e45048ebdbd28a3138cb905a8ce93fca26fe2f33b55443d70813bbc310` |
+| `sf3_s2_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `2,450,131 B` | `98b4acaf2d68a44d358ed91f96103dae33befa4ddc9194708c7e01cfeeee5f5a` |
+| `sf3_s3_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `3,715,631 B` | `6fad83afc63ea442f89275b687c3bf0bfe78fac8b6e0b09f6b5ae4f3864bc74c` |
+| `sf3_premium_disc_cn_enhanced_v1.0.3_track1.xdelta`（基于 Redump 日版） | `3,044,201 B` | `0776aa8addd94ef063f5b731c3c36bb7ed1a9da5ebac663ca993413bca8acfec` |
 | **成品 S1** `Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3).bin` | `249,450,768 B` | `8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9` |
 | **成品 S2** `Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3).bin` | `308,488,320 B` | `bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9` |
 | **成品 S3** `Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3).bin` | `510,059,424 B` | `e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0` |
@@ -141,6 +155,7 @@ chmod +x apply_patch_premium_enhanced_macos_linux.sh
   - **RetroArch（Beetle Saturn / Kronos 核心）**：快捷菜单 → `Core Options（核心选项）` → `Cartridge（卡带）` → 选 **`Extended RAM (4MB)`**，重启核心。
   - **SSF**：`Option` → `Option` → `Peripheral` → `Cartridge` → 选 **`4MB RAM Cartridge`**，确认后重启模拟器。
   - **Yaba Sanshiro**：设置 → `Cartridge` → 选 **`32Mbit (4MB) Extended RAM`**（注意别选成 `4Mbit Backup RAM` 记忆卡）。
+  - **Saturn.emu（Android / iOS）**：**必须先加载游戏**，呼出菜单 → `System Actions`（系统操作）→ `Console Options`（主机选项）→ `Cart Type` → 选 **`4M RAM`**（或 `1M RAM`），在弹窗中点确认重启游戏（按单游戏保存，三部曲各自设一次即可）。
   - **Mednafen**：启动参数加 `-ss.cart extram4`（或在 `mednafen.cfg` 中设置 `ss.cart extram4`）。
   - *（注：**特典盘**采用场景内嵌字库，不依赖扩展内存卡。）*
 - **Q：SSF 模拟器加载 `.cue` 报错怎么办？**  

@@ -7,6 +7,7 @@ Set-Location -LiteralPath $WorkDir
 
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host "  《光明力量 III：中文加强版 v1.0.3》三部曲一键打补丁工具" -ForegroundColor Yellow
+Write-Host "  （自动兼容 Redump 日版原盘 Track 1 / 意志之路 2009 汉化版）" -ForegroundColor Gray
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -14,31 +15,70 @@ $OutDir = Join-Path $WorkDir "output_sf3_trilogy_cn_enhanced_v1.0.3"
 
 $DiscSpecs = @(
     @{
-        Id         = "Scenario 1（王都的巨神）"
+        Id         = "Scenario 1（王都的巨神 · Redump 日版 Rev A）"
         Short      = "S1"
+        BaseLabel  = "Redump 日版 Rev A"
+        Size       = 247717344L
+        OrigSha    = "f07b0d440e9bb05ff466ca1c9dad8cfd94b3009c1d2c999e06b9481cf3af1590"
+        PatchFile  = "sf3_s1_from_jp_redump_v1.0.3.xdelta"
+        OutStem    = "Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3)"
+        ExpOutSha  = "8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9"
+        Track2Idx  = "23:25:62"
+    },
+    @{
+        Id         = "Scenario 1（王都的巨神 · 意志之路 2009）"
+        Short      = "S1"
+        BaseLabel  = "意志之路 2009"
         Size       = 249450768L
         OrigSha    = "8cccc95eae91c781497664119021577c3b73edd066a09f3979b8833e706ff163"
         PatchFile  = "sf3_s1_cn_enhanced_v1.0.3.xdelta"
         OutStem    = "Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3)"
         ExpOutSha  = "8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9"
+        Track2Idx  = "23:25:62"
     },
     @{
-        Id         = "Scenario 2（被狙击的神子）"
+        Id         = "Scenario 2（被狙击的神子 · Redump 日版 Rev A）"
         Short      = "S2"
+        BaseLabel  = "Redump 日版 Rev A"
+        Size       = 307093584L
+        OrigSha    = "2b385904b6f177885d2c0264555a79f5cb1333c731666de5ac1687b6338921e7"
+        PatchFile  = "sf3_s2_from_jp_redump_v1.0.3.xdelta"
+        OutStem    = "Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3)"
+        ExpOutSha  = "bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9"
+        Track2Idx  = "29:00:37"
+    },
+    @{
+        Id         = "Scenario 2（被狙击的神子 · 意志之路 2009）"
+        Short      = "S2"
+        BaseLabel  = "意志之路 2009"
         Size       = 308488320L
         OrigSha    = "b85db391ec3b987db0414ea88fcbdd1232cb013fa06ca823d2c29a207f456341"
         PatchFile  = "sf3_s2_cn_enhanced_v1.0.3.xdelta"
         OutStem    = "Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3)"
         ExpOutSha  = "bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9"
+        Track2Idx  = "29:00:37"
     },
     @{
-        Id         = "Scenario 3（冰壁的邪神宫）"
+        Id         = "Scenario 3（冰壁的邪神宫 · Redump 日版）"
         Short      = "S3"
+        BaseLabel  = "Redump 日版"
+        Size       = 508594128L
+        OrigSha    = "ee31a9be6552a075266d95c92c881a5db3cb4958ceaa3cea793f43c9cd8b4a1f"
+        PatchFile  = "sf3_s3_from_jp_redump_v1.0.3.xdelta"
+        OutStem    = "Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)"
+        ExpOutSha  = "e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0"
+        Track2Idx  = "48:03:14"
+    },
+    @{
+        Id         = "Scenario 3（冰壁的邪神宫 · 意志之路 2009）"
+        Short      = "S3"
+        BaseLabel  = "意志之路 2009"
         Size       = 510059424L
         OrigSha    = "c5a58256a4943e6bfe8ee44122486dcc33af0dae0dd039ef149d7f6fe70f76d5"
         PatchFile  = "sf3_s3_cn_enhanced_v1.0.3.xdelta"
         OutStem    = "Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)"
         ExpOutSha  = "e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0"
+        Track2Idx  = "48:03:14"
     }
 )
 
@@ -54,21 +94,24 @@ try {
         if ($cmd) { $Xdelta = $cmd.Source }
     }
     if (-not $Xdelta) {
-        Write-Host "[错误] 未找到 xdelta3.exe，请确保已完整解压 SF3_Trilogy_CN_Enhanced_v1.0.3_Patch.zip。" -ForegroundColor Red
+        Write-Host "[错误] 未找到 xdelta3.exe，请确保已完整解压三部曲补丁压缩包。" -ForegroundColor Red
         exit 1
     }
 
     Write-Host "[信息] 补丁工具：$Xdelta" -ForegroundColor Gray
-    Write-Host "[信息] 正在扫描当前文件夹中的意志之路原盘 .bin（支持单盘或三盘同时放置）..." -ForegroundColor Cyan
+    Write-Host "[信息] 正在扫描当前文件夹中的原盘 .bin（支持单盘或三盘同时放置）..." -ForegroundColor Cyan
     Write-Host ""
 
     $AllBins = Get-ChildItem -LiteralPath $WorkDir -Filter "*.bin" -File
     $PatchedCount = 0
+    $DoneDiscs = @{}
 
     foreach ($spec in $DiscSpecs) {
         $patchPath = Join-Path $WorkDir $spec.PatchFile
         if (-not (Test-Path -LiteralPath $patchPath)) {
-            Write-Host "[跳过] 未找到补丁文件 $($spec.PatchFile)" -ForegroundColor Yellow
+            continue
+        }
+        if ($DoneDiscs.ContainsKey($spec.Short)) {
             continue
         }
 
@@ -83,7 +126,7 @@ try {
         }
 
         if (-not $matched) {
-            Write-Host "[未发现] $($spec.Id) 原盘（需 $($spec.Size.ToString('N0')) 字节，SHA-256 $($spec.OrigSha.Substring(0,12))..），跳过。" -ForegroundColor DarkGray
+            Write-Host "[未发现] $($spec.Id)（需 $($spec.Size.ToString('N0')) 字节，SHA-256 $($spec.OrigSha.Substring(0,12))..），跳过。" -ForegroundColor DarkGray
             continue
         }
 
@@ -98,7 +141,6 @@ try {
         if (Test-Path -LiteralPath $tmpBin) { Remove-Item -LiteralPath $tmpBin -Force }
         if (Test-Path -LiteralPath $outBin) { Remove-Item -LiteralPath $outBin -Force }
 
-        # Copy source to pure-ASCII temp name if needed? Relative path works cleanly for ASCII/GBK; fall back safely
         $relSrc   = ".\" + $matched.Name
         $relPatch = ".\" + $spec.PatchFile
         $relTmp   = ".\output_sf3_trilogy_cn_enhanced_v1.0.3\tmp_" + $spec.Short + "_patched.bin"
@@ -127,16 +169,20 @@ try {
             ('FILE "' + $spec.OutStem + '.bin" BINARY')
             '  TRACK 01 MODE1/2352'
             '    INDEX 01 00:00:00'
+            '  TRACK 02 AUDIO'
+            '    PREGAP 00:02:00'
+            ('    INDEX 01 ' + $spec.Track2Idx)
         ) -join "`r`n"
         [System.IO.File]::WriteAllText($outCue, $cueContent + "`r`n", [System.Text.Encoding]::ASCII)
 
         Write-Host "    [校验通过] SHA-256 = $gotSha" -ForegroundColor Green
+        $DoneDiscs[$spec.Short] = $true
         $PatchedCount++
     }
 
     Write-Host ""
     if ($PatchedCount -eq 0) {
-        Write-Host "[错误] 当前文件夹未检测到任何校验匹配的意志之路 S1/S2/S3 原盘 .bin。" -ForegroundColor Red
+        Write-Host "[错误] 当前文件夹未检测到与当前补丁包匹配的 S1/S2/S3 原盘 .bin。" -ForegroundColor Red
         Write-Host "当前目录内发现的镜像类文件：" -ForegroundColor Yellow
         $found = Get-ChildItem -LiteralPath $WorkDir -File | Where-Object { $_.Extension -match '^\.(bin|iso|chd|img|cue|mdf)$' }
         if ($found) {
@@ -147,7 +193,7 @@ try {
             Write-Host "  (未发现任何 .bin / .iso / .chd 文件)"
         }
         Write-Host ""
-        Write-Host "请把意志之路原盘 .bin（如手头是 .chd 请先用 chdman extractcd 解出 .bin）放入当前文件夹后重新运行。" -ForegroundColor Cyan
+        Write-Host "提示：请确认原盘类型与所下载的补丁包对应（Redump 日版原盘请用 From_JP_Redump 包并放入 Track 1 .bin；意志之路 2009 版请用标准包，如手头是 .chd 请先用 chdman extractcd 解出 .bin）。" -ForegroundColor Cyan
         exit 1
     }
 
@@ -155,7 +201,7 @@ try {
     Write-Host "  [成功] 已完成 $PatchedCount 盘《光明力量 III：中文加强版 v1.0.3》构建！" -ForegroundColor Green
     Write-Host "==================================================================" -ForegroundColor Green
     Write-Host "输出目录：$OutDir" -ForegroundColor White
-    Write-Host "请使用模拟器（SSF / Mednafen / RetroArch Beetle Saturn / Yaba Sanshiro）加载对应 .cue 文件。" -ForegroundColor Cyan
+    Write-Host "请使用模拟器加载对应 .cue 文件（三部曲请务必在模拟器中手动开启 4MB/1MB 扩展内存卡，勿选 Auto）！" -ForegroundColor Cyan
     exit 0
 }
 catch {
