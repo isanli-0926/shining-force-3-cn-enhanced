@@ -1,0 +1,13 @@
+*.bin
+*.BIN
+*.iso
+*.ISO
+*.chd
+*.CHD
+*.img
+*.IMG
+*.xdelta
+*.zip
+*.exe
+output_*/
+.DS_Store

@@ -1,0 +1,151 @@
+# 《光明力量 III：中文加强版》三部曲 + 特典盘补丁 v1.0.3
+
+> **Shining Force III: Chinese Enhanced Edition (Scenario 1 / 2 / 3 + Premium Disc) — xdelta3 Patch Pack (v1.0.3)**  
+> 作者：**isan**（[B 站主页](https://space.bilibili.com/7878035)）｜配套攻略站：[怀旧攻略站 · 光明力量 III](https://huaijiugl.cn/sf3/)
+
+本仓库发布世嘉土星经典名作 **《光明力量 III》（Shining Force III）三部曲（剧本 1 / 2 / 3）+ 特典盘（Premium Disc）** 的 **中文加强版 v1.0.3** 纯差分补丁（`.xdelta`）。
+
+> ⚠️ **重要声明（请先阅读）**  
+> 本仓库与 Releases **仅提供原创汉化/增强差分补丁、开源打补丁工具 `xdelta3.exe`、辅助脚本与说明文档，绝不包含任何世嘉（SEGA / Camelot）原版游戏光盘镜像（ROM / ISO / BIN）**。使用前请自备对应校验的原盘镜像。
+>
+> 💡 **如果你只需要「特典盘 · 原版数值纯汉化版 v1.0.0」**：请前往原版纯汉化仓库 [shining-force-3-premium-disc-cn](https://github.com/isanli-0926/shining-force-3-premium-disc-cn)。  
+> 💡 **打补丁求助与 Bug 反馈**：如遇文本、显示、兼容或打补丁流程问题，欢迎提交 **[GitHub Issues](../../issues)** 或在 **[B 站私信作者](https://space.bilibili.com/7878035)**（建议附截图与模拟器/设备版本）。
+
+---
+
+## 📸 v1.0.3 成品 ROM 实机画面预览
+
+### 四盘标题页与章节卷轴（`LOGO.SPR` / `STTL1.SPR`）
+
+![四盘 v1.0.3 标题页与章节卷轴](docs/previews/v103_artwork_readback.png)
+
+### `GameHanFont-12px` 美化字库 + `T1–T11` 文本实机像素渲染（2×）
+
+![v1.0.3 GameHanFont-12px 字库与文本渲染](docs/previews/v103_text_font_readback.png)
+
+---
+
+## ✨ 中文加强版核心特性一览（累计至 v1.0.3）
+
+### 🆕 v1.0.3（2026-12-31 · 元旦发布版）
+- **四盘全套字库美化（`GameHanFont-12px`）**：
+  - 采用开源精品 12×12 像素汉字库 [GameHanFont-12px](https://github.com/kiler398/GameHanFont) 并逐字无损上移 1px（`rows 0..10`），与土星原版 `0–9` / `HP/MP` / `『』` 标点像素级基线对齐，同时保留右/底 1px 呼吸边距与投影空间。
+  - 三部曲 `YZ_FONT.BIN` 补齐 8 个原漏映射位点与 2 处 OCR 修正（共更新 6,616 槽位）；特典盘同步替换 `reg_font` 全部 144 个汉字槽与 `cmp_glyphs` 1,404 个汉字，零模糊回退字。
+- **全四盘 11 项文本与道具说明精修（`T1–T11`）**：
+  - **道具说明对齐实际属性**：统一 `#196 黑洞炮`（`飞弹系列武器 发动必杀技`）、S3/特典 `#115 阿斯塔罗特之剑`（`刺剑系列武器 必杀技 诅咒 恢复MP`）、S3/特典 `#178 梅林之杖`（`权杖系列武器 必杀技 召唤雷神 回MP`）、四盘 `#188 半人马之箭`（`弓箭系列武器 必杀技 会心 回HP`）。
+  - **专名与标点全盘统一**：统一 `布尔扎姆`、`艾尔贝塞姆`、`阿斯帕`（不动共和国名 `阿斯皮尼亚`）、`亚罗卡特`；三部曲 895 处三连中点 `···` 规范为省略号 `…`；统一召唤兽译名（列表名 `不死火凤凰`、语音 `不死鸟`，以及 `桑纳托斯` / `提亚玛特` / `普洛塞庇娜`）；修正特典盘 BGM 页签 `其他5` → `其他` 与两处 `...。` → `...`。
+- **标题页与章节卷轴同步升级 `v1.0.3`**：四盘 `LOGO.SPR` 底栏署名与 S1/S2 `STTL1.SPR` 槽位 7 同步刷新。
+
+### 🛠️ 历代加强版累计特性（v1.0.0 – v1.0.2，已全部完整继承）
+- **文本融合与全面中文化**：以意志之路加强版（含增强玩法、道具、隐藏要素与语音字幕）为底层，融合陈志东完美汉化版精校文本；特典盘同步三部曲加强版 8 件增强道具、图标、角色成长与法术数据，实现 S3 通关存档无缝继承。
+- **全套重绘高清像素头像与无遮挡美术**：四盘全角色 64×64 头像与对话动画（`KAO*.DAT` / `FACE64*.DAT`）、重绘 `#138 藏宝图` / `#178 梅林之杖` / `#196 黑洞炮` 24×24 道具图标、零遮挡标题页/载入画/章节卷轴与纯透明「请按开始键 / 正在读取中...」。
+- **1M/4M 加速卡硬件自检兼容 + 无卡防报错兜底**：自动执行 ST-TECH-47 初始化，无扩展卡环境下安全回退不报 CD READ ERROR。
+- **6 项原版经典恶性 Bug 彻底修复（v1.0.2）**：
+  1. **本阵仓库 99 满溢弹窗残留 Bug**（S1/S2/S3 `X026.BIN`）：仓库单道具满 99 拒收时正确关闭保管数弹窗，不再发生界面叠字。
+  2. **封魔（Tier 1）`LUK=5` 持续 33 回合原版笔误**（S1/S2/S3/特典 `X013.BIN`）：修正为 3 回合。
+  3. **反击率友情支援写死 +20% Bug**（S1/S2/S3/特典 `X013.BIN`）：修复为按亲密度查表 +15% / +17% / +20% / +25%。
+  4. **S1 零必杀技武器基础会心/反击率缺失**（S1 `X013.BIN`）：对齐 S2/S3 由 0% 修正为 3%。
+  5. **S1 角色状态页攻/防/敏 2 位截断 + 钢 Lv30 MP 成长笔误 + 黑洞炮调查标志位冲突**（`X026`/`X031`/`X033`/`X1BTL116`）与 **加罗修 2 转第 6 档 HP=12 恶性 Bug**（修正为 124）。
+  6. **城镇/本阵菜单图标指针同步**（`X011`/`X021`）与 **纯英文 ASCII 镜像文件名 + 标准 ECMA-130 EDC/P-ECC/Q-ECC 扇区校验**，全面兼容 **SSF（含 R37CH）/ Mednafen / RetroArch (Beetle Saturn) / Yaba Sanshiro / 实机 ODE**。
+
+---
+
+## 📦 下载补丁
+
+请前往右侧 **[Releases 页面](../../releases/latest)** 下载：
+- **三部曲完整一键包（推荐）**：`SF3_Trilogy_CN_Enhanced_v1.0.3_Patch.zip`（含 S1/S2/S3 三个 `.xdelta`、内置官方开源 `xdelta3.exe` v3.1.0、Windows / macOS / Linux 一键打补丁脚本与纯英文 `.cue`）。
+- **特典盘中文加强版一键包（推荐）**：`SF3_Premium_Disc_CN_Enhanced_v1.0.3_Patch.zip`（含特典盘加强版 `.xdelta`、内置 `xdelta3.exe` v3.1.0、一键脚本与纯英文 `.cue`）。
+- **单独 `.xdelta` 补丁**：Releases 同时提供 4 个独立 `.xdelta` 文件，方便使用 [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) 图形界面手动应用。
+
+---
+
+## 🔍 所需原盘基线校验信息
+
+### 1. 三部曲（剧本 1 / 2 / 3）——基于「意志之路 2009 汉化版」标准 `MODE1/2352` `.bin`
+
+> 提示：如果手头是意志之路 `.chd` 压缩镜像，先用 MAME 自带的 `chdman extractcd -i xxx.chd -o xxx.cue` 解出 `.bin`，核对字节数与 SHA-256 一致即可。
+
+| 盘片 | 常见原文件名 | 精确字节数 | 原盘 SHA-256 | 原盘 MD5 |
+| :--- | :--- | ---: | :--- | :--- |
+| **剧本 1** | `Shining Force III Scenario 1 - Outo No Kyoshin (J) [T+SChi_20090907].bin` | `249,450,768` | `8cccc95eae91c781497664119021577c3b73edd066a09f3979b8833e706ff163` | `3d0e5c4591dd037ea457339f7eedde35` |
+| **剧本 2** | `Shining Force III Scenario 2 - Nerawareta Miko (J) [T+SChi_20090914].bin` | `308,488,320` | `b85db391ec3b987db0414ea88fcbdd1232cb013fa06ca823d2c29a207f456341` | `cce9b2c439e8dae3c43e5e62ea7a61d0` |
+| **剧本 3** | `Shining Force III Scenario 3 - Hyouheki No Jashingu (J) [T+SChi_20090914].bin` | `510,059,424` | `c5a58256a4943e6bfe8ee44122486dcc33af0dae0dd039ef149d7f6fe70f76d5` | `e87086c4eb2588ae05d2c798f0db2322` |
+
+### 2. 特典盘（中文加强版）——基于 **Redump 标准双轨日文原盘**（Redump ID `6106979`）
+
+> Track 2（音轨）与日文原盘 100% 字节一致，无需打补丁，直接复制即可。
+
+| 轨次 | 常见原文件名 | 精确字节数 | 原盘 SHA-256 | 原盘 MD5 |
+| :--- | :--- | ---: | :--- | :--- |
+| **Track 1** | `Shining Force III Premium Disc (Japan) (Track 1).bin` | `555,869,328` | `f024e086293812f0dfa0b46626a9235ef0d54397d1b4a42d2f56036833da358a` | `0cde397b0f369631e4051e1f76ccfc25` |
+| **Track 2** | `Shining Force III Premium Disc (Japan) (Track 2).bin` | `1,818,096` | `f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047` | `d4048c1e705f5c576dbd3dcdda9b9c19` |
+
+---
+
+## 🛠️ 打补丁教程（3 种方式任选）
+
+### 方式一：Windows 一键脚本（推荐，压缩包已内置官方 `xdelta3.exe`）
+
+1. 从 Releases 下载对应 `.zip` 补丁包并**完整解压**到任意文件夹。
+2. 将你的原盘 `.bin` 放进**同一个文件夹**（三部曲支持放入 1 盘、2 盘或全部 3 盘一起批处理；脚本自动按字节数与 SHA-256 识别，不依赖文件名）。
+3. 双击运行：
+   - 三部曲：`apply_patch_trilogy_windows.bat`
+   - 特典盘加强版：`apply_patch_premium_enhanced_windows.bat`
+4. 等待数秒自动完成 **原盘校验 → 打补丁 → 生成纯英文 `.cue` → 成品 SHA-256 校验**，用模拟器加载输出目录里的 **`.cue`** 文件即可！
+
+### 方式二：macOS / Linux 一键脚本
+
+1. 安装 `xdelta3`（macOS：`brew install xdelta`；Ubuntu/Debian：`sudo apt install xdelta3`）。
+2. 解压补丁包后在终端运行：
+
+```bash
+# 三部曲（自动识别目录中的 S1 / S2 / S3 意志之路原盘）
+chmod +x apply_patch_trilogy_macos_linux.sh
+./apply_patch_trilogy_macos_linux.sh "/你的/意志之路原盘目录"
+
+# 特典盘中文加强版（自动识别 Redump 日版 Track 1 & Track 2）
+chmod +x apply_patch_premium_enhanced_macos_linux.sh
+./apply_patch_premium_enhanced_macos_linux.sh "/你的/日文特典原盘目录"
+```
+
+### 方式三：Delta Patcher 图形界面（跨平台）
+
+下载开源工具 **[Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases)**，在 `Original file` 选择对应原盘 `.bin`、`XDelta patch` 选择对应 `.xdelta` 点击 **Apply patch**，随后将成品重命名为下方表格中的英文名并配齐同目录 `.cue` 即可。
+
+---
+
+## ✅ v1.0.3 补丁与成品校验值（SHA-256）
+
+| 文件 | 大小 | SHA-256 |
+| :--- | ---: | :--- |
+| `sf3_s1_cn_enhanced_v1.0.3.xdelta` | `1,646,884 B` | `589ad1e45048ebdbd28a3138cb905a8ce93fca26fe2f33b55443d70813bbc310` |
+| `sf3_s2_cn_enhanced_v1.0.3.xdelta` | `2,450,131 B` | `98b4acaf2d68a44d358ed91f96103dae33befa4ddc9194708c7e01cfeeee5f5a` |
+| `sf3_s3_cn_enhanced_v1.0.3.xdelta` | `3,714,845 B` | `2bfbe59aaef8d47a3d60a720d19ecc5c8fd92cf41e21cdcf82ebfdb873f44e37` |
+| `sf3_premium_disc_cn_enhanced_v1.0.3_track1.xdelta` | `3,044,201 B` | `0776aa8addd94ef063f5b731c3c36bb7ed1a9da5ebac663ca993413bca8acfec` |
+| **成品 S1** `Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3).bin` | `249,450,768 B` | `8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9` |
+| **成品 S2** `Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3).bin` | `308,488,320 B` | `bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9` |
+| **成品 S3** `Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3).bin` | `510,059,424 B` | `aac566b5df4f04e8881ebcc25c6f4c339752c3eb878bdbce0dfe84f00bfddda9` |
+| **成品特典 Track 1** `Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 1).bin` | `555,869,328 B` | `13cd2bda7adc47ad2230c2cc777501f4a589897595480690d23e0281ff7dc33c` |
+| **成品特典 Track 2**（原盘复制）`Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 2).bin` | `1,818,096 B` | `f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047` |
+
+---
+
+## ❓ 常见问题（FAQ）
+
+- **Q：三部曲打补丁必须开启 1M/4M 扩展内存卡吗？**  
+  A：强烈建议在模拟器中开启 **4MB RAM 扩展卡**（以获得最佳中文字库加载速度）；即便未插扩展卡，本加强版也已内置无卡兜底保护，不会触发原盘 CD READ ERROR 死机。
+- **Q：SSF 模拟器加载 `.cue` 报错怎么办？**  
+  A：本版所有成品镜像与 `.cue` 均采用**纯英文 ASCII 文件名**，请确保加载 `.cue`（而非 `.bin`）并将 SSF 的 **Option → Peripheral → Area** 设为 **Japan**。
+- **Q：存档能否与前版 `v1.0.1` / `v1.0.2` 互通？**  
+  A：**100% 完全互通**。`v1.0.3` 仅更新字库、文本与标题页美术，未改动任何存档结构与事件标志位；三部曲之间与特典盘之间的通关存档继承也保持完全兼容。
+
+---
+
+## 🙏 致谢与版权声明
+
+- 《Shining Force III》（光明力量 III）及特典盘之商标、程序、美术、音乐与原版版权均归 **SEGA / Camelot** 所有。
+- 衷心感谢 **意志之路汉化组**（加强版框架与语音字幕）与 **陈志东**（三部曲经典精校文本）为中文玩家留下的宝贵成果。
+- 本版美化点阵字库源自开源项目 **[GameHanFont](https://github.com/kiler398/GameHanFont)**（许可协议附于 [LICENSES/GameHanFont-LICENSE](LICENSES/GameHanFont-LICENSE)）。
+- 内置 Windows 工具 `xdelta3.exe` 来自官方开源项目 [jmacd/xdelta](https://github.com/jmacd/xdelta)（v3.1.0 x64，SHA-256 `6855c01cf4a1662ba421e6f95370cf9afa2b3ab6c148473c63efe60d634dfb9a`）。
+- 本项目为非盈利性质的怀旧游戏本地化与考古修复分享，严禁将补丁或打补丁后的镜像用于商业倒卖、付费网盘引流等盈利行为。
+- 仓库内脚本与文档遵循 [MIT License](LICENSE)。
