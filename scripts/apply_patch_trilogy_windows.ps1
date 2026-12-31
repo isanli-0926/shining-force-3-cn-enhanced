@@ -38,7 +38,7 @@ $DiscSpecs = @(
         OrigSha    = "c5a58256a4943e6bfe8ee44122486dcc33af0dae0dd039ef149d7f6fe70f76d5"
         PatchFile  = "sf3_s3_cn_enhanced_v1.0.3.xdelta"
         OutStem    = "Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)"
-        ExpOutSha  = "aac566b5df4f04e8881ebcc25c6f4c339752c3eb878bdbce0dfe84f00bfddda9"
+        ExpOutSha  = "e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0"
     }
 )
 

@@ -35,6 +35,8 @@
   - **道具说明对齐实际属性**：统一 `#196 黑洞炮`（`飞弹系列武器 发动必杀技`）、S3/特典 `#115 阿斯塔罗特之剑`（`刺剑系列武器 必杀技 诅咒 恢复MP`）、S3/特典 `#178 梅林之杖`（`权杖系列武器 必杀技 召唤雷神 回MP`）、四盘 `#188 半人马之箭`（`弓箭系列武器 必杀技 会心 回HP`）。
   - **专名与标点全盘统一**：统一 `布尔扎姆`、`艾尔贝塞姆`、`阿斯帕`（不动共和国名 `阿斯皮尼亚`）、`亚罗卡特`；三部曲 895 处三连中点 `···` 规范为省略号 `…`；统一召唤兽译名（列表名 `不死火凤凰`、语音 `不死鸟`，以及 `桑纳托斯` / `提亚玛特` / `普洛塞庇娜`）；修正特典盘 BGM 页签 `其他5` → `其他` 与两处 `...。` → `...`。
 - **标题页与章节卷轴同步升级 `v1.0.3`**：四盘 `LOGO.SPR` 底栏署名与 S1/S2 `STTL1.SPR` 槽位 7 同步刷新。
+- **第三部战斗 BGM 无缝衔接 + 原生平滑淡入修复（S3 `1ST.BIN`）**：
+  - 修复第三部原版进出 3D 战斗后战场 BGM 总是重头播放的体验问题：进入战斗时改为 `SND_PauseSeq(0)` 暂停并保留当前乐句进度；退出战斗恢复时，利用原生恢复倒计时跨 3 帧（间隔 16.7 ms，彻底规避 SH-2 与 M68K `SDDRVS` 命令扫描竞争）依次下发 `SND_SetSeqVl(0, vol/2, 0)` → `SND_ContSeq(0)` → `SND_SetSeqVl(0, vol, 1)`，实现与第一部/第二部同款的约 1.5 秒原生平滑淡入衔接（Mednafen 与鸿蒙实机 SCSP 双重实测通过）。
 
 ### 🛠️ 历代加强版累计特性（v1.0.0 – v1.0.2，已全部完整继承）
 - **文本融合与全面中文化**：以意志之路加强版（含增强玩法、道具、隐藏要素与语音字幕）为底层，融合陈志东完美汉化版精校文本；特典盘同步三部曲加强版 8 件增强道具、图标、角色成长与法术数据，实现 S3 通关存档无缝继承。
@@ -120,11 +122,11 @@ chmod +x apply_patch_premium_enhanced_macos_linux.sh
 | :--- | ---: | :--- |
 | `sf3_s1_cn_enhanced_v1.0.3.xdelta` | `1,646,884 B` | `589ad1e45048ebdbd28a3138cb905a8ce93fca26fe2f33b55443d70813bbc310` |
 | `sf3_s2_cn_enhanced_v1.0.3.xdelta` | `2,450,131 B` | `98b4acaf2d68a44d358ed91f96103dae33befa4ddc9194708c7e01cfeeee5f5a` |
-| `sf3_s3_cn_enhanced_v1.0.3.xdelta` | `3,714,845 B` | `2bfbe59aaef8d47a3d60a720d19ecc5c8fd92cf41e21cdcf82ebfdb873f44e37` |
+| `sf3_s3_cn_enhanced_v1.0.3.xdelta` | `3,715,631 B` | `6fad83afc63ea442f89275b687c3bf0bfe78fac8b6e0b09f6b5ae4f3864bc74c` |
 | `sf3_premium_disc_cn_enhanced_v1.0.3_track1.xdelta` | `3,044,201 B` | `0776aa8addd94ef063f5b731c3c36bb7ed1a9da5ebac663ca993413bca8acfec` |
 | **成品 S1** `Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3).bin` | `249,450,768 B` | `8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9` |
 | **成品 S2** `Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3).bin` | `308,488,320 B` | `bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9` |
-| **成品 S3** `Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3).bin` | `510,059,424 B` | `aac566b5df4f04e8881ebcc25c6f4c339752c3eb878bdbce0dfe84f00bfddda9` |
+| **成品 S3** `Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3).bin` | `510,059,424 B` | `e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0` |
 | **成品特典 Track 1** `Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 1).bin` | `555,869,328 B` | `13cd2bda7adc47ad2230c2cc777501f4a589897595480690d23e0281ff7dc33c` |
 | **成品特典 Track 2**（原盘复制）`Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 2).bin` | `1,818,096 B` | `f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047` |
 
@@ -137,7 +139,7 @@ chmod +x apply_patch_premium_enhanced_macos_linux.sh
 - **Q：SSF 模拟器加载 `.cue` 报错怎么办？**  
   A：本版所有成品镜像与 `.cue` 均采用**纯英文 ASCII 文件名**，请确保加载 `.cue`（而非 `.bin`）并将 SSF 的 **Option → Peripheral → Area** 设为 **Japan**。
 - **Q：存档能否与前版 `v1.0.1` / `v1.0.2` 互通？**  
-  A：**100% 完全互通**。`v1.0.3` 仅更新字库、文本与标题页美术，未改动任何存档结构与事件标志位；三部曲之间与特典盘之间的通关存档继承也保持完全兼容。
+  A：**100% 完全互通**。`v1.0.3` 仅更新字库、文本、标题页美术与第三部战场 BGM 衔接逻辑，未改动任何存档结构与事件标志位；三部曲之间与特典盘之间的通关存档继承也保持完全兼容（体验第三部战场 BGM 衔接修复时，请通过游戏内存档正常冷启读档，避免加载旧版即时存档）。
 
 ---
 

@@ -31,7 +31,7 @@ file_size_of() {
 DISCS=(
   "S1|249450768|8cccc95eae91c781497664119021577c3b73edd066a09f3979b8833e706ff163|sf3_s1_cn_enhanced_v1.0.3.xdelta|Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3)|8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9"
   "S2|308488320|b85db391ec3b987db0414ea88fcbdd1232cb013fa06ca823d2c29a207f456341|sf3_s2_cn_enhanced_v1.0.3.xdelta|Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3)|bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9"
-  "S3|510059424|c5a58256a4943e6bfe8ee44122486dcc33af0dae0dd039ef149d7f6fe70f76d5|sf3_s3_cn_enhanced_v1.0.3.xdelta|Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)|aac566b5df4f04e8881ebcc25c6f4c339752c3eb878bdbce0dfe84f00bfddda9"
+  "S3|510059424|c5a58256a4943e6bfe8ee44122486dcc33af0dae0dd039ef149d7f6fe70f76d5|sf3_s3_cn_enhanced_v1.0.3.xdelta|Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)|e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0"
 )
 
 echo "🔍 正在扫描目录中的意志之路原盘 .bin：$SRC_DIR"

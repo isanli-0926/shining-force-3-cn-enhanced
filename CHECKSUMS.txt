@@ -10,13 +10,13 @@ f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047  Shining Force 
 ## 2. xdelta3 差分补丁 (v1.0.3)
 589ad1e45048ebdbd28a3138cb905a8ce93fca26fe2f33b55443d70813bbc310  sf3_s1_cn_enhanced_v1.0.3.xdelta
 98b4acaf2d68a44d358ed91f96103dae33befa4ddc9194708c7e01cfeeee5f5a  sf3_s2_cn_enhanced_v1.0.3.xdelta
-2bfbe59aaef8d47a3d60a720d19ecc5c8fd92cf41e21cdcf82ebfdb873f44e37  sf3_s3_cn_enhanced_v1.0.3.xdelta
+6fad83afc63ea442f89275b687c3bf0bfe78fac8b6e0b09f6b5ae4f3864bc74c  sf3_s3_cn_enhanced_v1.0.3.xdelta
 0776aa8addd94ef063f5b731c3c36bb7ed1a9da5ebac663ca993413bca8acfec  sf3_premium_disc_cn_enhanced_v1.0.3_track1.xdelta
 
 ## 3. 成品镜像 (v1.0.3)
 8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9  Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3).bin
 bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9  Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3).bin
-aac566b5df4f04e8881ebcc25c6f4c339752c3eb878bdbce0dfe84f00bfddda9  Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3).bin
+e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0  Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3).bin
 13cd2bda7adc47ad2230c2cc777501f4a589897595480690d23e0281ff7dc33c  Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 1).bin
 f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047  Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 2).bin
 
