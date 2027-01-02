@@ -39,6 +39,8 @@
 - **标题页与章节卷轴同步升级 `v1.0.3`**：四盘 `LOGO.SPR` 底栏署名与 S1/S2 `STTL1.SPR` 槽位 7 同步刷新。
 - **第三部战斗 BGM 无缝衔接 + 原生平滑淡入修复（S3 `1ST.BIN`）**：
   - 修复第三部原版进出 3D 战斗后战场 BGM 总是重头播放的体验问题：进入战斗时改为 `SND_PauseSeq(0)` 暂停并保留当前乐句进度；退出战斗恢复时，利用原生恢复倒计时跨 3 帧（间隔 16.7 ms，彻底规避 SH-2 与 M68K `SDDRVS` 命令扫描竞争）依次下发 `SND_SetSeqVl(0, vol/2, 0)` → `SND_ContSeq(0)` → `SND_SetSeqVl(0, vol, 1)`，实现与第一部/第二部同款的约 1.5 秒原生平滑淡入衔接（Mednafen 与鸿蒙实机 SCSP 双重实测通过）。
+- **全盘字形映射体检与 12 处 OCR 错字热修（2027-01-02 更新，维持 `v1.0.3`，S1 零改动）**：
+  - 全量复查 S1/S2/S3 全部 2,730 条字符映射，确认第一部（S1）零误映；定点修复第二部（85 文件 505 处）、第三部（73 文件 426 处）共 12 处字形误映（`芭桑姐→芭桑妲`、`骷嵌→骷髅`、`忧秀/忧势/忧先/阿珂忧→优秀/优势/优先/阿珂优`、`结束嘤→结束喽`、`港伏/港入→潜伏/潜入`、`沉叙/叙寞→沉寂/寂寞`、`洗溧→洗澡`、`赤课→赤裸`、`逃之天天→逃之夭夭`、`五态→丑态`、`毫里→毫厘`、`拌击→抨击`），并同步修正特典盘 51 条对应文本（`芭桑妲` / `骷髅` / `阿珂优`）。严格按原字形槽位等长定点回写，零误伤正常词、存档 100% 互通。
 
 ### 🛠️ 历代加强版累计特性（v1.0.0 – v1.0.2，已全部完整继承）
 - **文本融合与全面中文化**：以意志之路加强版（含增强玩法、道具、隐藏要素与语音字幕）为底层，融合陈志东完美汉化版精校文本；特典盘同步三部曲加强版 8 件增强道具、图标、角色成长与法术数据，实现 S3 通关存档无缝继承。
@@ -134,16 +136,16 @@ chmod +x apply_patch_premium_enhanced_macos_linux.sh
 | 文件 | 大小 | SHA-256 |
 | :--- | ---: | :--- |
 | `sf3_s1_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版 Rev A） | `11,110,446 B` | `476bb60816a8250268362838f454db32b3f874f76c77f3037e3e5eb8c8def9d2` |
-| `sf3_s2_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版 Rev A） | `9,840,033 B` | `1f7622d2abac8bbf65e198518e0083f07a8109c319fef1275f50815aff9dd9e0` |
-| `sf3_s3_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版） | `5,122,059 B` | `93214338a90845fa22e4f15a92095e2bd85c0674db0c5a8751d56f7c7d50c32e` |
+| `sf3_s2_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版 Rev A） | `11,300,776 B` | `2ebf6389182986120d49ba41e57fdf7a6750b0d33efe49abd655c09d5c5dc592` |
+| `sf3_s3_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版） | `5,458,606 B` | `0ca5f26bfce7342d926166b5d3e6c795aa7cd966140b038566b1e7da29cb2aa10` |
 | `sf3_s1_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `1,646,884 B` | `589ad1e45048ebdbd28a3138cb905a8ce93fca26fe2f33b55443d70813bbc310` |
-| `sf3_s2_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `2,450,131 B` | `98b4acaf2d68a44d358ed91f96103dae33befa4ddc9194708c7e01cfeeee5f5a` |
-| `sf3_s3_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `3,715,631 B` | `6fad83afc63ea442f89275b687c3bf0bfe78fac8b6e0b09f6b5ae4f3864bc74c` |
-| `sf3_premium_disc_cn_enhanced_v1.0.3_track1.xdelta`（基于 Redump 日版） | `3,044,201 B` | `0776aa8addd94ef063f5b731c3c36bb7ed1a9da5ebac663ca993413bca8acfec` |
+| `sf3_s2_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `2,633,938 B` | `758d3d2b679023ca7b7ef175c02363e194716b81da99af8e11152bb88da58b89` |
+| `sf3_s3_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `3,978,812 B` | `72f1b66e3c80b4cffe91f5c5c46ea015b2860606110a8ea380929ee50375322c` |
+| `sf3_premium_disc_cn_enhanced_v1.0.3_track1.xdelta`（基于 Redump 日版） | `3,405,457 B` | `222e20e3dc6f1847070db04467128fec4ec6980e0edc455bf5da90dd59e4f21b` |
 | **成品 S1** `Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3).bin` | `249,450,768 B` | `8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9` |
-| **成品 S2** `Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3).bin` | `308,488,320 B` | `bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9` |
-| **成品 S3** `Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3).bin` | `510,059,424 B` | `e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0` |
-| **成品特典 Track 1** `Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 1).bin` | `555,869,328 B` | `13cd2bda7adc47ad2230c2cc777501f4a589897595480690d23e0281ff7dc33c` |
+| **成品 S2** `Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3).bin` | `308,488,320 B` | `0b6cb9d4199720d602dab0211ada714797c94042aeca7309aebf7e10d034924c` |
+| **成品 S3** `Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3).bin` | `510,059,424 B` | `5d28ec7578c4396b1a2229c0bb2ec2c755a7426921dc7481af59a62beb35c241` |
+| **成品特典 Track 1** `Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 1).bin` | `555,869,328 B` | `30e61f7d81c3d189303b8de559fe1fc9d8be967944bd946ed3f511257a695655` |
 | **成品特典 Track 2**（原盘复制）`Shining Force III Premium Disc (CN Enhanced v1.0.3) (Track 2).bin` | `1,818,096 B` | `f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047` |
 
 ---

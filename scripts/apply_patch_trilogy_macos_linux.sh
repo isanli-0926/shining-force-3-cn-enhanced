@@ -32,10 +32,10 @@ file_size_of() {
 DISCS=(
   "S1|Redump 日版 Rev A|247717344|f07b0d440e9bb05ff466ca1c9dad8cfd94b3009c1d2c999e06b9481cf3af1590|sf3_s1_from_jp_redump_v1.0.3.xdelta|Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3)|8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9|23:25:62"
   "S1|意志之路 2009|249450768|8cccc95eae91c781497664119021577c3b73edd066a09f3979b8833e706ff163|sf3_s1_cn_enhanced_v1.0.3.xdelta|Shining Force III Scenario 1 - Outo no Kyoshin (CN Enhanced v1.0.3)|8c73c2f89fd0befc64b3743312faf36cdf5d2ea9ad95129d3dbf687be9ec67c9|23:25:62"
-  "S2|Redump 日版 Rev A|307093584|2b385904b6f177885d2c0264555a79f5cb1333c731666de5ac1687b6338921e7|sf3_s2_from_jp_redump_v1.0.3.xdelta|Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3)|bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9|29:00:37"
-  "S2|意志之路 2009|308488320|b85db391ec3b987db0414ea88fcbdd1232cb013fa06ca823d2c29a207f456341|sf3_s2_cn_enhanced_v1.0.3.xdelta|Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3)|bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9|29:00:37"
-  "S3|Redump 日版|508594128|ee31a9be6552a075266d95c92c881a5db3cb4958ceaa3cea793f43c9cd8b4a1f|sf3_s3_from_jp_redump_v1.0.3.xdelta|Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)|e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0|48:03:14"
-  "S3|意志之路 2009|510059424|c5a58256a4943e6bfe8ee44122486dcc33af0dae0dd039ef149d7f6fe70f76d5|sf3_s3_cn_enhanced_v1.0.3.xdelta|Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)|e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0|48:03:14"
+  "S2|Redump 日版 Rev A|307093584|2b385904b6f177885d2c0264555a79f5cb1333c731666de5ac1687b6338921e7|sf3_s2_from_jp_redump_v1.0.3.xdelta|Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3)|0b6cb9d4199720d602dab0211ada714797c94042aeca7309aebf7e10d034924c|29:00:37"
+  "S2|意志之路 2009|308488320|b85db391ec3b987db0414ea88fcbdd1232cb013fa06ca823d2c29a207f456341|sf3_s2_cn_enhanced_v1.0.3.xdelta|Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3)|0b6cb9d4199720d602dab0211ada714797c94042aeca7309aebf7e10d034924c|29:00:37"
+  "S3|Redump 日版|508594128|ee31a9be6552a075266d95c92c881a5db3cb4958ceaa3cea793f43c9cd8b4a1f|sf3_s3_from_jp_redump_v1.0.3.xdelta|Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)|5d28ec7578c4396b1a2229c0bb2ec2c755a7426921dc7481af59a62beb35c241|48:03:14"
+  "S3|意志之路 2009|510059424|c5a58256a4943e6bfe8ee44122486dcc33af0dae0dd039ef149d7f6fe70f76d5|sf3_s3_cn_enhanced_v1.0.3.xdelta|Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)|5d28ec7578c4396b1a2229c0bb2ec2c755a7426921dc7481af59a62beb35c241|48:03:14"
 )
 
 echo "🔍 正在扫描目录中的 S1 / S2 / S3 原盘 .bin（支持 Redump 日版或意志之路 2009 版）：${SRC_DIR}"

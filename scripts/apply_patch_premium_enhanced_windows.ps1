@@ -12,7 +12,7 @@ Write-Host ""
 
 $ExpectedOrigT1Sha = "f024e086293812f0dfa0b46626a9235ef0d54397d1b4a42d2f56036833da358a"
 $ExpectedOrigT2Sha = "f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047"
-$ExpectedOutT1Sha  = "13cd2bda7adc47ad2230c2cc777501f4a589897595480690d23e0281ff7dc33c"
+$ExpectedOutT1Sha  = "30e61f7d81c3d189303b8de559fe1fc9d8be967944bd946ed3f511257a695655"
 $RedumpT1Size      = 555869328L
 $RedumpT2Size      = 1818096L
 

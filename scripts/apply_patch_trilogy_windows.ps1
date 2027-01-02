@@ -44,7 +44,7 @@ $DiscSpecs = @(
         OrigSha    = "2b385904b6f177885d2c0264555a79f5cb1333c731666de5ac1687b6338921e7"
         PatchFile  = "sf3_s2_from_jp_redump_v1.0.3.xdelta"
         OutStem    = "Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3)"
-        ExpOutSha  = "bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9"
+        ExpOutSha  = "0b6cb9d4199720d602dab0211ada714797c94042aeca7309aebf7e10d034924c"
         Track2Idx  = "29:00:37"
     },
     @{
@@ -55,7 +55,7 @@ $DiscSpecs = @(
         OrigSha    = "b85db391ec3b987db0414ea88fcbdd1232cb013fa06ca823d2c29a207f456341"
         PatchFile  = "sf3_s2_cn_enhanced_v1.0.3.xdelta"
         OutStem    = "Shining Force III Scenario 2 - Nerawareta Miko (CN Enhanced v1.0.3)"
-        ExpOutSha  = "bd678b46201811ca7c8b8b33d5f9ded7ea3ceb4e9ef4699ea240e691f5d5f5e9"
+        ExpOutSha  = "0b6cb9d4199720d602dab0211ada714797c94042aeca7309aebf7e10d034924c"
         Track2Idx  = "29:00:37"
     },
     @{
@@ -66,7 +66,7 @@ $DiscSpecs = @(
         OrigSha    = "ee31a9be6552a075266d95c92c881a5db3cb4958ceaa3cea793f43c9cd8b4a1f"
         PatchFile  = "sf3_s3_from_jp_redump_v1.0.3.xdelta"
         OutStem    = "Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)"
-        ExpOutSha  = "e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0"
+        ExpOutSha  = "5d28ec7578c4396b1a2229c0bb2ec2c755a7426921dc7481af59a62beb35c241"
         Track2Idx  = "48:03:14"
     },
     @{
@@ -77,7 +77,7 @@ $DiscSpecs = @(
         OrigSha    = "c5a58256a4943e6bfe8ee44122486dcc33af0dae0dd039ef149d7f6fe70f76d5"
         PatchFile  = "sf3_s3_cn_enhanced_v1.0.3.xdelta"
         OutStem    = "Shining Force III Scenario 3 - Hyouheki no Jashingu (CN Enhanced v1.0.3)"
-        ExpOutSha  = "e5392143f15889fda7a11d5cc556d8c0c2b6c663ca98b0940e459abbe504eff0"
+        ExpOutSha  = "5d28ec7578c4396b1a2229c0bb2ec2c755a7426921dc7481af59a62beb35c241"
         Track2Idx  = "48:03:14"
     }
 )
