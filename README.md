@@ -137,7 +137,7 @@ chmod +x apply_patch_premium_enhanced_macos_linux.sh
 | :--- | ---: | :--- |
 | `sf3_s1_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版 Rev A） | `11,110,446 B` | `476bb60816a8250268362838f454db32b3f874f76c77f3037e3e5eb8c8def9d2` |
 | `sf3_s2_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版 Rev A） | `11,300,776 B` | `2ebf6389182986120d49ba41e57fdf7a6750b0d33efe49abd655c09d5c5dc592` |
-| `sf3_s3_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版） | `5,458,606 B` | `0ca5f26bfce7342d926166b5d3e6c795aa7cd966140b038566b1e7da29cb2aa10` |
+| `sf3_s3_from_jp_redump_v1.0.3.xdelta`（基于 Redump 日版） | `5,458,606 B` | `0ca5f26bfce7342d926166b5d3e6c795aa7cd966140b38566b1e7da29cb2aa10` |
 | `sf3_s1_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `1,646,884 B` | `589ad1e45048ebdbd28a3138cb905a8ce93fca26fe2f33b55443d70813bbc310` |
 | `sf3_s2_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `2,633,938 B` | `758d3d2b679023ca7b7ef175c02363e194716b81da99af8e11152bb88da58b89` |
 | `sf3_s3_cn_enhanced_v1.0.3.xdelta`（基于意志之路 2009） | `3,978,812 B` | `72f1b66e3c80b4cffe91f5c5c46ea015b2860606110a8ea380929ee50375322c` |
